@@ -1,0 +1,94 @@
+##[pylyzer] failed /home/validev/Documents/Programacion/Vali/Proyectos_Personales/Pomodoro/gui-src/GUI-main.py 1743202473 3268
+.time: Never
+.os: Never
+.sys: Never
+
+.pg = pyimport "pygame"
+.pygame = pyimport "pygame"
+
+.DUMMY = pyimport "Funciones"
+.Funciones = pyimport "Funciones"
+.Clases = pyimport "Clases"
+
+
+.correr: {True}
+.sonido_a_reproducir: {None}
+.pomo_inicializado: {False}
+.pausa: {False}
+
+
+.choose: NoneType
+
+
+.pomo_actual: Never
+
+
+
+
+
+
+
+
+
+
+
+
+.ciclos: Never
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.decision: NoneType
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.pausa: {False}
+.pomo_inicializado: {False}
+
