@@ -1,5 +1,6 @@
 import time, os
-import pygame as pg
+#import pygame as pg
+import pyglet as pg
 import Funciones as func
 
 direccion_script = os.path.dirname(__file__)
@@ -10,11 +11,11 @@ class Sonido:
 
     def reproducir(self):
         if self.sonido:
-            self.sonido.play(-1)
+            self.sonido.play()
 
     def pausar(self):
         if self.sonido:
-            self.sonido.stop()
+            self.sonido.pause()
 
     def cambiar(self, objeto_sonido):
         self.sonido = objeto_sonido
@@ -24,7 +25,7 @@ class Pomodoro:
         self.t_concentracion = t_concentracion
         self.t_descanso = t_descanso
         self.n_ciclos = n_ciclos
-        self.alarma = pg.mixer.Sound(direccion_a_alarma)
+        self.alarma = pg.media.load(direccion_a_alarma)
         self.tiempo_restante_actual = int()
 
     def definir_ciclos(self):

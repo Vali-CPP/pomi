@@ -1,10 +1,15 @@
 import os, time
-import pygame as pg
+#import pygame as pg
+import pyglet as pg
 from Clases import *
 
-
+#Colocamos la direccion del script en una variable para poder usarla mas facilmente
 direccion_script = os.path.dirname(__file__)
 
+
+#Las siguientes funciones son para limpiar la pantalla y validar los numeros
+#En general a partir de aqui se pueden agregar funciones que se utilicen para cosas
+#no relacionadas con medios, osea, funciones de utilidad para la logica del programa
 def limpiar_pantalla():
     if os.name == "nt":
         os.system("cls")
@@ -28,23 +33,25 @@ def validacion_int(mensaje_peticion, mensaje_de_error = "Caracter invalido", lim
         except ValueError:
             print(mensaje_de_error)
 
-def menu_inicial():
 
-    limpiar_pantalla()
 
-    return validacion_int("1)Iniciar un pomodoro\n2)Salir\n: ", "Numero invalido", 0, 2)
 
+#A partir de aqui se pueden agregar funciones que se utilicen para los medios como audio o video.
 def elegir_ruido():
 
     limpiar_pantalla()
 
-    dict_sonidos = {"Ninguno" : None}
+    dict_sonidos = {}
     contador = 1
 
     print("Indica el ruido blanco que deseas reproducir:")
 
+    #Tenemos que modificar esta funcion para que no se repitan los sonidos y para que quite e
+    #fectivamente las extensiones, debido a que la forma que tiene de hacerlo
+    #es muy rudimentaria
+
     for sonido in os.listdir(os.path.join(direccion_script, "Audio")):
-        sonido_sin_ext = sonido[:-4]
+        sonido_sin_ext = sonido[:-4] 
         if not sonido.startswith("."):
             dict_sonidos.setdefault(sonido_sin_ext, sonido)
 
@@ -54,14 +61,17 @@ def elegir_ruido():
         print("{:0>2} - {}".format(contador, sonido))
         contador += 1
 
-    decision = validacion_int("?: ", "Elige un numero que este disponible", 0, len(dict_sonidos)) - 1
+    decision = validacion_int("?: ", "Elige un numero que este disponible", 0, len(dict_sonidos)) 
 
 
     if decision != 0:
-        return pg.mixer.Sound(os.path.join(direccion_script, "Audio", "{}".format(dict_sonidos[list_sonidos[decision]])))
+        return os.path.join(direccion_script, "Audio", "{}".format(dict_sonidos[list_sonidos[decision]]))
     else:
         return None
 
+
+
+# Y a partir de aqui se pueden agregar funciones que se utilicen para la logica del programa
 def crear_pomo():
 
     t_concentracion = validacion_int("Ingrese el tiempo de concentracion deseado: ", "Tiempo invalido, debe ser mayor que cero", 0)
@@ -71,3 +81,10 @@ def crear_pomo():
     p = Pomodoro(t_concentracion, t_descanso, n_ciclos)
 
     return p
+
+
+def menu_inicial():
+
+    limpiar_pantalla()
+
+    return validacion_int("1)Iniciar un pomodoro\n2)Salir\n: ", "Numero invalido", 0, 2)
