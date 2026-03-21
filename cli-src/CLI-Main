@@ -24,6 +24,8 @@ pomo_inicializado = False
 pausa = False
 player = pg.media.Player()
 
+player.loop = True
+
 while correr:
 
     try:
@@ -87,13 +89,14 @@ while correr:
 
 
         if decision == 1: #Cierra el pomodoro.
+            player.delete()
             correr = False
 
         elif decision == 2: #Pausa el pomodoro, cambia el sonido y deja una bandera para que cuando se reinicie el pomodoro se reinicie desde el momento en que lo dejaste
-
-            player.delete()
+            player.pause()
             sonido_a_reproducir = pg.media.load(elegir_ruido())
             player.queue(sonido_a_reproducir)
+            player.next_source()
             pausa = True
 
         elif decision == 3: #Reiniciamos el Pomodoro.
